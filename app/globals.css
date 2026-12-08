@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Tarikh Academy brand tokens (taken from the Tarikh Academy Canva designs):
+ * deep ink navy, parchment cream, warm stone grey and slate.
+ * Components only use the semantic tokens below, so light/dark both work.
+ */
+:root {
+  --bg: #f4efe7;
+  --bg-elev: #fbf8f3;
+  --bg-sunken: #ebe4d8;
+  --ink: #0e2a35;
+  --ink-soft: #3f5258;
+  --muted: #6f7b7d;
+  --line: #ddd4c5;
+  --brand: #0e2a35;
+  --brand-fg: #f4efe7;
+  --accent: #a8844f;
+  --accent-soft: #efe4cf;
+  --live: #b5523b;
+  --live-soft: #f6e1da;
+  --success: #3f7a5a;
+  --success-soft: #dcebe1;
+  --shadow: 0 1px 2px rgb(14 42 53 / 0.06), 0 8px 24px -12px rgb(14 42 53 / 0.18);
+}
+
+.dark {
+  --bg: #0b2029;
+  --bg-elev: #112c37;
+  --bg-sunken: #081921;
+  --ink: #f1ebe0;
+  --ink-soft: #c9c2b6;
+  --muted: #8fa0a3;
+  --line: #1f3d49;
+  --brand: #f1ebe0;
+  --brand-fg: #0e2a35;
+  --accent: #d2b37e;
+  --accent-soft: #2a3a33;
+  --live: #e07a5f;
+  --live-soft: #3a2420;
+  --success: #7cc29a;
+  --success-soft: #16342a;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -16px rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-elev: var(--bg-elev);
+  --color-sunken: var(--bg-sunken);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-fg: var(--brand-fg);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-live: var(--live);
+  --color-live-soft: var(--live-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-arabic: "Reem Kufi", "Amiri", serif;
+  --font-naskh: "Amiri", serif;
+  --shadow-card: var(--shadow);
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-variant-numeric: lining-nums;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Subtle geometric pattern used behind hero panels */
+.pattern-girih {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgb(244 239 231 / 0.09) 1px, transparent 0),
+    linear-gradient(135deg, rgb(244 239 231 / 0.04) 25%, transparent 25%),
+    linear-gradient(225deg, rgb(244 239 231 / 0.04) 25%, transparent 25%);
+  background-size: 22px 22px, 44px 44px, 44px 44px;
+}
+
+/* Flashcard 3D flip */
+.flip-scene {
+  perspective: 1400px;
+}
+.flip-card {
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 55%, transparent); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+.live-dot {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 0.45s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card, .rise, .live-dot { transition: none; animation: none; }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
