@@ -24,6 +24,7 @@ export default function LoginPage() {
     // Prototype only: no real account is created yet.
     const display = name.trim() || email.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
     setUser({ name: display, email });
+    try { sessionStorage.setItem("ta.justLoggedIn", "1"); } catch {}
     router.push("/");
   };
 

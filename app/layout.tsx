@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4ede3" },
-    { media: "(prefers-color-scheme: dark)", color: "#1b0f12" },
+    { media: "(prefers-color-scheme: light)", color: "#e8e0d5" },
+    { media: "(prefers-color-scheme: dark)", color: "#160c0f" },
   ],
 };
 
@@ -27,7 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Reem+Kufi:wght@500;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Playfair+Display+SC:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap"
         />
       </head>
       <body>

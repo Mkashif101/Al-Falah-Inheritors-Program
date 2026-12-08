@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import { BookOpenText, FolderOpen, House, Layers, LogOut, Moon, PlayCircle, Radio, Sun } from "lucide-react";
 import { Logo } from "./Logo";
+import { Splash } from "./Motion";
 import { useStored, useUser } from "@/lib/store";
 
 const NAV = [
@@ -83,10 +84,17 @@ function UserChip() {
 
 export function AppShell({ children }: { children: ReactNode }) {
   const path = usePathname();
-  if (path === "/login") return <>{children}</>;
+  if (path === "/login")
+    return (
+      <>
+        <Splash />
+        {children}
+      </>
+    );
 
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[260px_1fr]">
+      <Splash />
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-dvh flex-col border-r border-line bg-elev/60 px-5 py-6 backdrop-blur lg:flex">
         <Logo />

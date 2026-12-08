@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { getQueryParam } from "@/lib/query";
 import { Search } from "lucide-react";
 import { recordings } from "@/lib/data";
 import { useWatched } from "@/lib/store";
@@ -15,6 +16,11 @@ export default function RecordingsPage() {
   const [q, setQ] = useState("");
   const [show, setShow] = useState<Show>("all");
   const [watched] = useWatched();
+
+  useEffect(() => {
+    const c = getQueryParam("course");
+    if (c && recordings.some((r) => r.courseId === c)) setCourse(c);
+  }, []);
 
   const list = useMemo(() => {
     const term = q.trim().toLowerCase();
@@ -67,7 +73,7 @@ export default function RecordingsPage() {
             ))}
           </div>
         </div>
-        <CourseChips value={course} onChange={setCourse} />
+        <CourseChips value={course} onChange={setCourse} only={[...new Set(recordings.map((r) => r.courseId))]} />
       </div>
 
       {list.length ? (

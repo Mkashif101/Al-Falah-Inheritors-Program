@@ -5,11 +5,14 @@ import { S } from "./Salawat";
 export function CourseChips({
   value,
   onChange,
+  only,
 }: {
   value: string;
   onChange: (id: string) => void;
+  /** Course ids that have content on this page; courses without any are hidden. */
+  only?: string[];
 }) {
-  const items = [{ id: "all", title: "All courses", hue: "" }, ...courses];
+  const items = [{ id: "all", title: "All courses", hue: "" }, ...courses.filter((c) => !only || only.includes(c.id))];
   return (
     <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0" role="tablist" aria-label="Filter by course">
       {items.map((c) => {

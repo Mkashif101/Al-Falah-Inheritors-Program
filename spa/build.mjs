@@ -26,6 +26,13 @@ const js = await build({
   logLevel: "warning",
 });
 
+// Inline the course posters from public/ so the single file has no external images.
+let bundle = js.outputFiles[0].text;
+for (const name of ["campaigns", "heroes"]) {
+  const uri = `data:image/webp;base64,${readFileSync(path.join(root, `public/courses/${name}.webp`)).toString("base64")}`;
+  bundle = bundle.split(`/courses/${name}.webp`).join(uri);
+}
+
 const cssIn = readFileSync(path.join(root, "app/globals.css"), "utf8");
 const css = await postcss([tailwind({ base: root, optimize: { minify: true } })]).process(cssIn, {
   from: path.join(root, "app/globals.css"),
@@ -38,11 +45,11 @@ const html = `<title>Tarikh Academy</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Reem+Kufi:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Playfair+Display+SC:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap">
 <script>${theme}</script>
 <style>${css.css}</style>
 <div id="root"></div>
-<script>${js.outputFiles[0].text.replace(/<\/script/gi, "<\\/script")}</script>
+<script>${bundle.replace(/<\/script/gi, "<\\/script")}</script>
 `;
 
 mkdirSync(path.join(root, "dist"), { recursive: true });

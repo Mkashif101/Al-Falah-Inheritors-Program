@@ -61,7 +61,7 @@ export default function ResourcesPage() {
             className="w-full rounded-xl border border-line bg-elev py-3 pl-10 pr-4 text-[15px] outline-none transition placeholder:text-muted focus:border-accent"
           />
         </label>
-        <CourseChips value={course} onChange={setCourse} />
+        <CourseChips value={course} onChange={setCourse} only={[...new Set(resources.map((r) => r.courseId))]} />
         <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="tablist" aria-label="Filter by type">
           {(["all", ...RESOURCE_TYPES] as const).map((t) => (
             <button
