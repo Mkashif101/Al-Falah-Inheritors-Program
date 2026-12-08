@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { CalendarPlus, Check, Clock, Copy, KeyRound, Hash } from "lucide-react";
-import { courseById, weeklyTimetable, type LiveSession } from "@/lib/data";
+import { CalendarClock, CalendarPlus, Check, Clock, Copy, KeyRound, Hash } from "lucide-react";
+import { ACADEMY_TZ_LABEL, courseById, upcomingSessions, weeklyTimetable, type LiveSession } from "@/lib/data";
 import { fmtDay, fmtShortDay, fmtTime, relativeStart } from "@/lib/format";
 import { PageHeader } from "@/components/PageHeader";
+import { S } from "@/components/Salawat";
 import { CourseTag } from "@/components/CourseTag";
 import { useNow } from "@/components/useNow";
 import { Countdown, JoinButton, LiveBadge, liveState, useSessions } from "@/components/LiveBits";
@@ -64,7 +65,7 @@ function CopyField({ icon: Icon, label, value }: { icon: typeof Hash; label: str
 
 export default function LivePage() {
   const now = useNow();
-  const sessions = useSessions(now, 8);
+  const sessions = useSessions(now, 5);
   const featured = sessions[0];
   const state = featured && now ? liveState(featured, now) : "upcoming";
   const rest = sessions.slice(1);
@@ -74,7 +75,7 @@ export default function LivePage() {
       <PageHeader
         eyebrow="Live lessons"
         title="Join a class"
-        description="All classes are held on Zoom. The Join button unlocks 15 minutes before each lesson starts. Times are shown in your local time zone."
+        description="All classes are held on Zoom. The Join button unlocks 15 minutes before each lesson starts. Classes run on Sydney time; every time below is converted to your own time zone."
       />
 
       {/* Featured / next session */}
@@ -181,23 +182,37 @@ export default function LivePage() {
       {/* Weekly timetable */}
       <section className="mt-10">
         <h2 className="mb-4 font-display text-2xl font-bold">Weekly timetable</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {[...weeklyTimetable]
-            .sort((a, b) => ((a.weekday + 6) % 7) - ((b.weekday + 6) % 7))
-            .map((slot) => {
-              const c = courseById(slot.courseId);
-              const t = new Date();
-              t.setHours(slot.hour, slot.minute, 0, 0);
-              return (
-                <div key={slot.id} className="rounded-2xl border border-line bg-elev p-4 shadow-card">
-                  <span className="mb-3 block h-1 w-8 rounded-full" style={{ background: c.hue }} />
-                  <p className="text-xs font-semibold uppercase tracking-wider text-muted">{WEEKDAYS[slot.weekday]}s</p>
-                  <p className="font-display text-xl font-bold">{now ? fmtTime(t) : " "}</p>
-                  <p className="mt-1 text-sm text-ink-soft">{c.title}</p>
-                  <p className="text-xs text-muted">{slot.durationMin} minutes</p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {weeklyTimetable.map((slot) => {
+            const c = courseById(slot.courseId);
+            const sydney = new Date(Date.UTC(2000, 0, 1, slot.hour, slot.minute)).toLocaleTimeString(undefined, {
+              hour: "numeric",
+              minute: "2-digit",
+              timeZone: "UTC",
+            });
+            const next = now ? upcomingSessions(now, 1).find((s) => s.id === slot.id) : undefined;
+            return (
+              <div key={slot.id} className="flex items-center gap-5 rounded-2xl border border-line bg-elev p-5 shadow-card">
+                <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent">
+                  <CalendarClock className="h-7 w-7" />
                 </div>
-              );
-            })}
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-muted">Every {WEEKDAYS[slot.weekday]}</p>
+                  <p className="font-display text-2xl font-bold">
+                    {sydney} <span className="text-base font-medium text-muted">{ACADEMY_TZ_LABEL}</span>
+                  </p>
+                  <p className="text-sm text-ink-soft">
+                    <S>{c.title}</S> · {slot.durationMin} minutes
+                  </p>
+                  {now && next && (
+                    <p className="mt-1 text-xs text-muted">
+                      That&apos;s {fmtShortDay(next.start)}, {fmtTime(next.start)} where you are
+                    </p>
+                  )}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
     </div>

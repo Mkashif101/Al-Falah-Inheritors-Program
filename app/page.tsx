@@ -32,7 +32,7 @@ export default function HomePage() {
     .slice(0, 3);
 
   const sections = [
-    { href: "/live", title: "Live lessons", desc: "Timetable and Zoom links for every class.", icon: Radio, stat: `${weeklyTimetable.length} classes a week` },
+    { href: "/live", title: "Live lessons", desc: "Timetable and Zoom links for every class.", icon: Radio, stat: weeklyTimetable.length === 1 ? "Every week" : `${weeklyTimetable.length} classes a week` },
     { href: "/recordings", title: "Recordings", desc: "Catch up on any lesson you missed.", icon: PlayCircle, stat: `${recordings.length} lessons` },
     { href: "/resources", title: "Resources", desc: "Maps, sources, slides and notes.", icon: FolderOpen, stat: `${resources.length} files` },
     { href: "/revise", title: "Revise", desc: "Flashcards to lock in what you learned.", icon: Layers, stat: `${totalCards} cards` },

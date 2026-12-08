@@ -61,12 +61,17 @@ export const courseById = (id: string) => courses.find((c) => c.id === id)!;
 
 export const ZOOM_PLACEHOLDER = "https://zoom.us/j/0000000000";
 
+/** All class times are fixed to this time zone, then shown in each student's own time. */
+export const ACADEMY_TZ = "Australia/Sydney";
+export const ACADEMY_TZ_LABEL = "Sydney time";
+
 export type LiveSlot = {
   id: string;
   courseId: string;
   title: string;
-  /** 0 = Sunday … 6 = Saturday */
+  /** 0 = Sunday … 6 = Saturday, in Sydney time */
   weekday: number;
+  /** 24-hour clock, Sydney time */
   hour: number;
   minute: number;
   durationMin: number;
@@ -78,33 +83,9 @@ export type LiveSlot = {
 /** The weekly timetable. Upcoming sessions are generated from it. */
 export const weeklyTimetable: LiveSlot[] = [
   {
-    id: "mon-seerah",
+    id: "fri-class",
     courseId: "seerah",
     title: "The Battle of Hunayn",
-    weekday: 1,
-    hour: 19,
-    minute: 0,
-    durationMin: 75,
-    zoomUrl: ZOOM_PLACEHOLDER,
-    meetingId: "000 000 0000",
-    passcode: "tarikh",
-  },
-  {
-    id: "wed-khulafa",
-    courseId: "khulafa",
-    title: "Umar and the Opening of Jerusalem",
-    weekday: 3,
-    hour: 19,
-    minute: 0,
-    durationMin: 75,
-    zoomUrl: ZOOM_PLACEHOLDER,
-    meetingId: "000 000 0000",
-    passcode: "tarikh",
-  },
-  {
-    id: "fri-andalus",
-    courseId: "andalus",
-    title: "Abd al-Rahman III and the Caliphate of Córdoba",
     weekday: 5,
     hour: 18,
     minute: 30,
@@ -113,37 +94,55 @@ export const weeklyTimetable: LiveSlot[] = [
     meetingId: "000 000 0000",
     passcode: "tarikh",
   },
-  {
-    id: "sun-ottomans",
-    courseId: "ottomans",
-    title: "1453: The Conquest of Constantinople",
-    weekday: 0,
-    hour: 11,
-    minute: 0,
-    durationMin: 90,
-    zoomUrl: ZOOM_PLACEHOLDER,
-    meetingId: "000 000 0000",
-    passcode: "tarikh",
-  },
 ];
 
 export type LiveSession = LiveSlot & { start: Date; end: Date };
 
+/** Year/month/day/weekday of `date` as seen in `tz`. */
+function partsIn(date: Date, tz: string) {
+  const f = new Intl.DateTimeFormat("en-US", {
+    timeZone: tz,
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    hour: "numeric",
+    minute: "numeric",
+    second: "numeric",
+    hourCycle: "h23",
+    weekday: "short",
+  });
+  const p = Object.fromEntries(f.formatToParts(date).map((x) => [x.type, x.value]));
+  const wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday);
+  return { y: +p.year, m: +p.month, d: +p.day, h: +p.hour, min: +p.minute, s: +p.second, wd };
+}
+
+/** The instant when the wall clock in `tz` reads y-m-d h:min (handles daylight saving). */
+export function zonedTime(y: number, m: number, d: number, h: number, min: number, tz = ACADEMY_TZ) {
+  const guess = Date.UTC(y, m - 1, d, h, min);
+  let t = guess;
+  for (let i = 0; i < 2; i++) {
+    const p = partsIn(new Date(t), tz);
+    const seen = Date.UTC(p.y, p.m - 1, p.d, p.h, p.min);
+    t += guess - seen;
+  }
+  return new Date(t);
+}
+
 /** Next `count` sessions from the weekly timetable, starting from `now`. */
 export function upcomingSessions(now: Date, count = 8): LiveSession[] {
   const out: LiveSession[] = [];
-  const dayStart = new Date(now);
-  dayStart.setHours(0, 0, 0, 0);
-  for (let d = 0; d < 21 && out.length < count * 2; d++) {
-    const day = new Date(dayStart);
-    day.setDate(dayStart.getDate() + d);
+  const today = partsIn(now, ACADEMY_TZ);
+  for (let d = -1; d < 7 * (count + 1); d++) {
+    // walk calendar days in Sydney (noon avoids DST edge cases)
+    const noon = new Date(Date.UTC(today.y, today.m - 1, today.d + d, 12));
+    const day = { y: noon.getUTCFullYear(), m: noon.getUTCMonth() + 1, d: noon.getUTCDate(), wd: noon.getUTCDay() };
     for (const slot of weeklyTimetable) {
-      if (slot.weekday !== day.getDay()) continue;
-      const start = new Date(day);
-      start.setHours(slot.hour, slot.minute, 0, 0);
+      if (slot.weekday !== day.wd) continue;
+      const start = zonedTime(day.y, day.m, day.d, slot.hour, slot.minute);
       const end = new Date(start.getTime() + slot.durationMin * 60_000);
       if (end > now) out.push({ ...slot, start, end });
     }
+    if (out.length >= count) break;
   }
   return out.sort((a, b) => +a.start - +b.start).slice(0, count);
 }

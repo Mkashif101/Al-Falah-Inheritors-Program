@@ -43,6 +43,6 @@ Light and dark mode are both supported.
 - Sign-in, watched status and flashcard progress are saved in the browser only.
   Next phase: real accounts + database (e.g. Supabase) and a teacher admin panel for uploading lessons.
 - Zoom links, videos and files are placeholders until real ones are added.
-- Lesson times use each viewer's local clock; the real version will fix them to the academy's time zone.
+- Class times are fixed to Sydney time (`ACADEMY_TZ` in `lib/data.ts`) and shown in each student's own time zone.
 
 Built with Next.js 16, React 19, Tailwind CSS 4 and TypeScript.

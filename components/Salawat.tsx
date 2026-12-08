@@ -9,7 +9,7 @@ export function S({ children }: { children: string }) {
       {parts.map((p, i) => (
         <Fragment key={i}>
           {p}
-          {i < parts.length - 1 && <span className="font-naskh text-[0.95em] font-normal leading-none">ﷺ</span>}
+          {i < parts.length - 1 && <bdi className="font-naskh text-[0.95em] font-normal leading-none">ﷺ</bdi>}
         </Fragment>
       ))}
     </>
