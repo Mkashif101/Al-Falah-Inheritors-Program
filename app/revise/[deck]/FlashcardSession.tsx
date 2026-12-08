@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Check, RotateCcw, Shuffle, Trophy, X } from "lucide-react";
-import { courseById, deckById, type Flashcard } from "@/lib/data";
+import { courseById, deckById, type Deck, type Flashcard } from "@/lib/data";
+import { useContentVersion } from "@/lib/content";
+import NotFound from "@/app/not-found";
 import { useMastery, type CardState } from "@/lib/store";
 import { S } from "@/components/Salawat";
 import { getQueryParam } from "@/lib/query";
@@ -18,7 +20,13 @@ function shuffle<T>(arr: T[]) {
 }
 
 export function FlashcardSession({ deckId }: { deckId: string }) {
-  const deck = deckById(deckId)!;
+  const v = useContentVersion();
+  const deck = deckById(deckId);
+  if (!deck) return <NotFound />;
+  return <Session key={v} deck={deck} />;
+}
+
+function Session({ deck }: { deck: Deck }) {
   const course = courseById(deck.courseId);
   const [mastery, setMastery, ready] = useMastery();
 

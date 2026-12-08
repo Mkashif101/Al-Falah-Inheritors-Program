@@ -1,5 +1,6 @@
 "use client";
 
+import { useContentVersion } from "@/lib/content";
 import Link from "next/link";
 import { ArrowRight, RotateCcw, Sparkles } from "lucide-react";
 import { courseById, decks } from "@/lib/data";
@@ -30,6 +31,7 @@ function Ring({ pct, color }: { pct: number; color: string }) {
 }
 
 export default function RevisePage() {
+  useContentVersion();
   const [mastery] = useMastery();
 
   const total = decks.reduce((n, d) => n + d.cards.length, 0);

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { upcomingSessions } from "@/lib/data";
+import { useContentVersion } from "@/lib/content";
 import { ExternalLink, Video } from "lucide-react";
 import type { LiveSession } from "@/lib/data";
 import { countdownParts } from "@/lib/format";
@@ -89,6 +90,7 @@ export function JoinButton({ session, state, size = "md" }: { session: LiveSessi
  * Add ?demo=live to any URL to preview what a lesson looks like while it's live.
  */
 export function useSessions(now: Date | null, count = 8) {
+  const v = useContentVersion();
   const [demo, setDemo] = useState(false);
   useEffect(() => {
     const q = getQueryParam("demo");
@@ -107,5 +109,5 @@ export function useSessions(now: Date | null, count = 8) {
     return list;
     // recompute once a minute, not every second
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [minute, demo, count]);
+  }, [minute, demo, count, v]);
 }

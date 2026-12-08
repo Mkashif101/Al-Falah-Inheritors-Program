@@ -31,7 +31,7 @@ export type Course = {
 export const PREVIOUS_COURSES_URL = "https://beacons.ai/tarikhacademy/previouscourses";
 export const SITE_URL = "https://tarikhacademy.com";
 
-export const courses: Course[] = [
+export let courses: Course[] = [
   {
     id: "campaigns",
     title: "Campaigns of the Messenger ﷺ",
@@ -98,10 +98,11 @@ export const courses: Course[] = [
   },
 ];
 
-export const courseById = (id: string) => courses.find((c) => c.id === id)!;
-export const currentCourse = courses.find((c) => c.status === "current")!;
-export const upcomingCourses = courses.filter((c) => c.status === "upcoming");
-export const previousCourses = courses.filter((c) => c.status === "previous");
+const MISSING_COURSE: Course = { id: "", title: "Untitled course", arabic: "", era: "", blurb: "", status: "previous", covering: [], hue: "#6a1d2c" };
+export const courseById = (id: string) => courses.find((c) => c.id === id) ?? { ...MISSING_COURSE, id };
+export let currentCourse = courses.find((c) => c.status === "current") ?? courses[0];
+export let upcomingCourses = courses.filter((c) => c.status === "upcoming");
+export let previousCourses = courses.filter((c) => c.status === "previous");
 
 /* ------------------------------------------------------------------ */
 /* Live lessons                                                        */
@@ -117,7 +118,15 @@ export const ACADEMY_TZ_LABEL = "Sydney time";
  * The current term. Update at the start of every term.
  * Campaigns of the Messenger ﷺ: 6 p.m. Fridays, starting 16 October, ten weeks (Zoom or recordings).
  */
-export const currentTerm = {
+export type Term = {
+  name: string;
+  courseId: string;
+  startDate: string;
+  weeks: number;
+  topics: string[];
+};
+
+export let currentTerm: Term = {
   name: "Term 4, 2026",
   courseId: "campaigns",
   /** First class, as a Sydney calendar date */
@@ -156,7 +165,7 @@ export type LiveSlot = {
 };
 
 /** The weekly timetable. Upcoming sessions are generated from it. */
-export const weeklyTimetable: LiveSlot[] = [
+export let weeklyTimetable: LiveSlot[] = [
   {
     id: "fri-class",
     courseId: currentTerm.courseId,
@@ -257,7 +266,7 @@ export type Recording = {
 
 const ch = (...rows: [string, string][]) => rows.map(([t, label]) => ({ t, label }));
 
-export const recordings: Recording[] = [
+export let recordings: Recording[] = [
   // Current term: Campaigns of the Messenger ﷺ (weeks 1–8 so far)
   {
     id: "campaigns-01", courseId: "campaigns", lesson: 1, date: "2026-10-16", durationMin: 62,
@@ -398,7 +407,7 @@ export type Resource = {
   url: string;
 };
 
-export const resources: Resource[] = [
+export let resources: Resource[] = [
   { id: "r-campaigns-timeline", courseId: "campaigns", title: "Timeline of the Madinan Campaigns", type: "PDF", description: "Every major expedition from 1–11 AH on one page, with Hijri and CE dates.", size: "1.2 MB", added: "2026-10-16", url: "" },
   { id: "r-campaigns-map", courseId: "campaigns", title: "Map: Arabia in the Prophetic Era", type: "Map", description: "Madinah, Makkah and every campaign site covered this term.", size: "4.6 MB", added: "2026-10-16", url: "" },
   { id: "r-badr-map", courseId: "campaigns", title: "Map: The Wells of Badr", type: "Map", description: "Positions of both armies on 17 Ramadan 2 AH.", size: "3.4 MB", added: "2026-10-23", url: "" },
@@ -421,7 +430,7 @@ export const resources: Resource[] = [
 export type Flashcard = { id: string; front: string; back: string; detail?: string };
 export type Deck = { id: string; courseId: string; title: string; cards: Flashcard[] };
 
-export const decks: Deck[] = [
+export let decks: Deck[] = [
   {
     id: "campaigns",
     courseId: "campaigns",
@@ -492,3 +501,47 @@ export const decks: Deck[] = [
 ];
 
 export const deckById = (id: string) => decks.find((d) => d.id === id);
+
+/* ------------------------------------------------------------------ */
+/* Editable content (admin portal)                                     */
+/* ------------------------------------------------------------------ */
+
+/** Everything the admin portal can change. */
+export type Content = {
+  courses: Course[];
+  term: Term;
+  timetable: LiveSlot[];
+  recordings: Recording[];
+  resources: Resource[];
+  decks: Deck[];
+};
+
+const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
+
+export const snapshotContent = (): Content =>
+  clone({ courses, term: currentTerm, timetable: weeklyTimetable, recordings, resources, decks });
+
+/** The content shipped with the app, before any admin edits. */
+export const defaultContent: Content = snapshotContent();
+
+/** Swap in new content; every page reads these live bindings on its next render. */
+export function applyContent(c: Content) {
+  courses = clone(c.courses);
+  currentTerm = clone(c.term);
+  weeklyTimetable = clone(c.timetable).map((s) => ({ ...s, courseId: currentTerm.courseId }));
+  recordings = clone(c.recordings);
+  resources = clone(c.resources);
+  decks = clone(c.decks);
+  currentCourse = courses.find((x) => x.status === "current") ?? courses[0];
+  upcomingCourses = courses.filter((x) => x.status === "upcoming");
+  previousCourses = courses.filter((x) => x.status === "previous");
+}
+
+const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+/** "Friday" and "6:00 PM" for a timetable slot (Sydney time). */
+export function slotText(slot: LiveSlot = weeklyTimetable[0]) {
+  if (!slot) return { day: "", time: "" };
+  const h12 = slot.hour % 12 || 12;
+  return { day: DAYS[slot.weekday], time: `${h12}:${String(slot.minute).padStart(2, "0")} ${slot.hour < 12 ? "AM" : "PM"}` };
+}

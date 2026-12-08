@@ -1,5 +1,6 @@
 "use client";
 
+import { useContentVersion } from "@/lib/content";
 import { useState } from "react";
 import Link from "next/link";
 import {
@@ -18,6 +19,7 @@ import {
   currentCourse,
   currentTerm,
   recordings,
+  slotText,
   sydneyDate,
   termSessions,
   weeklyTimetable,
@@ -107,6 +109,7 @@ function CopyField({
 }
 
 export default function LivePage() {
+  useContentVersion();
   const now = useNow();
   const sessions = useSessions(now, 10);
   const featured = sessions[0];
@@ -275,7 +278,7 @@ export default function LivePage() {
               Timetable
             </p>
             <h2 className="mb-6 mt-1 font-display text-2xl font-bold">
-              Every Friday, 6:00 PM
+              Every {slotText().day}, {slotText().time}
             </h2>
             <TearCalendar sessions={sessions} now={now} />
           </div>

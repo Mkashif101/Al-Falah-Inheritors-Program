@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, Circle, Clock, Download, Layers, ListVideo } from "lucide-react";
-import { courseById, recordings, resources } from "@/lib/data";
+import { courseById, recordings, resources, type Recording } from "@/lib/data";
+import { useContentVersion } from "@/lib/content";
+import NotFound from "@/app/not-found";
 import { fmtDate, fmtDuration, toEmbed } from "@/lib/format";
 import { useWatched } from "@/lib/store";
 import { Poster } from "@/components/RecordingCard";
@@ -10,7 +12,13 @@ import { ResourceIcon } from "@/components/ResourceIcon";
 import { S } from "@/components/Salawat";
 
 export function RecordingView({ id }: { id: string }) {
-  const rec = recordings.find((r) => r.id === id)!;
+  const v = useContentVersion();
+  const rec = recordings.find((r) => r.id === id);
+  if (!rec) return <NotFound />;
+  return <RecordingDetail key={v} rec={rec} />;
+}
+
+function RecordingDetail({ rec }: { rec: Recording }) {
   const course = courseById(rec.courseId);
   const [watched, setWatched] = useWatched();
   const isWatched = watched.includes(rec.id);
@@ -50,8 +58,19 @@ export function RecordingView({ id }: { id: string }) {
                 <Poster rec={rec} size="lg" hideTitle />
                 <div className="absolute inset-0 grid place-items-center p-6 text-center">
                   <div className="max-w-sm rounded-2xl bg-black/45 px-5 py-4 text-sm text-white/90 backdrop-blur">
-                    <p className="font-semibold">Recording coming soon</p>
-                    <p className="mt-1 text-white/70">Add a YouTube, Vimeo or Google Drive link to this lesson and it will play here.</p>
+                    {rec.videoUrl ? (
+                      <>
+                        <p className="font-semibold">This recording opens in a new tab</p>
+                        <a href={rec.videoUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block rounded-xl bg-white px-4 py-2 font-semibold text-black">
+                          Watch the recording
+                        </a>
+                      </>
+                    ) : (
+                      <>
+                        <p className="font-semibold">Recording coming soon</p>
+                        <p className="mt-1 text-white/70">It&apos;s usually uploaded within 24 hours of the class.</p>
+                      </>
+                    )}
                   </div>
                 </div>
               </div>

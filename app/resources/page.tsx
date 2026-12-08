@@ -1,5 +1,6 @@
 "use client";
 
+import { useContentVersion } from "@/lib/content";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Download, ExternalLink, PlayCircle, Search, X } from "lucide-react";
@@ -12,6 +13,7 @@ import { RESOURCE_TYPES, ResourceIcon } from "@/components/ResourceIcon";
 import { getQueryParam } from "@/lib/query";
 
 export default function ResourcesPage() {
+  const contentVersion = useContentVersion();
   const [course, setCourse] = useState("all");
   const [type, setType] = useState<ResourceType | "all">("all");
   const [q, setQ] = useState("");
@@ -40,7 +42,7 @@ export default function ResourcesPage() {
       .filter((r) => course === "all" || r.courseId === course)
       .filter((r) => type === "all" || r.type === type)
       .filter((r) => !term || r.title.toLowerCase().includes(term) || r.description.toLowerCase().includes(term));
-  }, [course, type, q]);
+  }, [course, type, q, contentVersion]);
 
   return (
     <div>
@@ -119,7 +121,7 @@ export default function ResourcesPage() {
                       onClick={(e) => {
                         if (!r.url) {
                           e.preventDefault();
-                          setToast(`"${r.title}" is sample content. The real file will be uploaded here.`);
+                          setToast(`"${r.title}" hasn't been uploaded yet. Check back soon.`);
                         }
                       }}
                       className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-2 text-sm font-semibold text-brand-fg transition hover:opacity-90"

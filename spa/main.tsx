@@ -9,9 +9,11 @@ import ResourcesPage from "@/app/resources/page";
 import RevisePage from "@/app/revise/page";
 import { FlashcardSession } from "@/app/revise/[deck]/FlashcardSession";
 import LoginPage from "@/app/login/page";
+import { AdminApp } from "@/app/admin/AdminApp";
 import NotFound from "@/app/not-found";
 import { decks, recordings } from "@/lib/data";
 import { currentPath } from "./next-navigation";
+import { useContentVersion } from "@/lib/content";
 
 function route(path: string) {
   const parts = path.split("/").filter(Boolean);
@@ -19,6 +21,7 @@ function route(path: string) {
   const [a, b] = parts;
   if (a === "live") return <LivePage />;
   if (a === "login") return <LoginPage />;
+  if (a === "admin") return <AdminApp />;
   if (a === "resources") return <ResourcesPage />;
   if (a === "recordings") {
     if (!b) return <RecordingsPage />;
@@ -32,6 +35,7 @@ function route(path: string) {
 }
 
 function App() {
+  useContentVersion();
   const [hash, setHash] = useState(window.location.hash);
   useEffect(() => {
     const on = () => setHash(window.location.hash);

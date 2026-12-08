@@ -1,5 +1,6 @@
 "use client";
 
+import { useContentVersion } from "@/lib/content";
 import Link from "next/link";
 import { useLayoutEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, CalendarClock, Check, FolderOpen, Layers, PlayCircle, Radio } from "lucide-react";
@@ -11,6 +12,7 @@ import {
   previousCourses,
   recordings,
   resources,
+  slotText,
   sydneyDate,
   termSessions,
   upcomingCourses,
@@ -39,6 +41,8 @@ function useEntrance() {
 }
 
 export default function HomePage() {
+  useContentVersion();
+  const slot = slotText();
   const now = useNow();
   const sessions = useSessions(now, 10);
   const [user] = useUser();
@@ -63,7 +67,7 @@ export default function HomePage() {
   const doneWeeks = now ? term.filter((s) => s.end <= now).length : 0;
 
   const sections = [
-    { href: "/live", title: "Live lessons", desc: "Join Friday's class on Zoom.", icon: Radio, stat: "Fridays · 6:00 PM" },
+    { href: "/live", title: "Live lessons", desc: `Join ${slot.day}'s class on Zoom.`, icon: Radio, stat: `${slot.day}s · ${slot.time}` },
     { href: "/recordings", title: "Recordings", desc: "Catch up on any lesson you missed.", icon: PlayCircle, stat: `${recordings.length} lessons` },
     { href: "/resources", title: "Resources", desc: "Maps, sources, slides and notes.", icon: FolderOpen, stat: `${resources.length} files` },
     { href: "/revise", title: "Revise", desc: "Flashcards to lock in what you learned.", icon: Layers, stat: `${totalCards} cards` },
@@ -99,7 +103,7 @@ export default function HomePage() {
                 <span className="italic text-panel-accent">taught unfiltered.</span>
               </h1>
               <p className="mt-4 max-w-md text-[15px] leading-relaxed text-on-panel/75">
-                This term: <S>{currentCourse.title}</S>. Join Friday&apos;s class, catch up on what you missed, and revise with flashcards.
+                This term: <S>{currentCourse.title}</S>. Join {slot.day}&apos;s class, catch up on what you missed, and revise with flashcards.
               </p>
             </div>
 
@@ -177,7 +181,7 @@ export default function HomePage() {
                 <S>{currentCourse.title}</S>
               </h2>
               <p className="mt-2 text-sm text-on-navy/70">
-                Fridays at 6:00 PM Sydney time · {doneWeeks} of {currentTerm.weeks} weeks done
+                {slot.day}s at {slot.time} Sydney time · {doneWeeks} of {currentTerm.weeks} weeks done
               </p>
               <ol className="mt-5 grid gap-1.5 sm:grid-cols-2">
                 {term.map((s) => {

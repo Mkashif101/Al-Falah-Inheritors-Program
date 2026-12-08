@@ -1,4 +1,3 @@
-import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { recordings } from "@/lib/data";
 import { RecordingView } from "./RecordingView";
@@ -15,6 +14,5 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  if (!recordings.some((r) => r.id === id)) notFound();
   return <RecordingView id={id} />;
 }

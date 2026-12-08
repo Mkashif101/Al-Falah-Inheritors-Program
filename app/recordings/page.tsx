@@ -1,5 +1,6 @@
 "use client";
 
+import { useContentVersion } from "@/lib/content";
 import { useEffect, useMemo, useState } from "react";
 import { getQueryParam } from "@/lib/query";
 import { Search } from "lucide-react";
@@ -12,6 +13,7 @@ import { RecordingCard } from "@/components/RecordingCard";
 type Show = "all" | "unwatched" | "watched";
 
 export default function RecordingsPage() {
+  const contentVersion = useContentVersion();
   const [course, setCourse] = useState("all");
   const [q, setQ] = useState("");
   const [show, setShow] = useState<Show>("all");
@@ -35,7 +37,7 @@ export default function RecordingsPage() {
           r.summary.toLowerCase().includes(term) ||
           r.chapters.some((c) => c.label.toLowerCase().includes(term)),
       );
-  }, [course, q, show, watched]);
+  }, [course, q, show, watched, contentVersion]);
 
   return (
     <div>

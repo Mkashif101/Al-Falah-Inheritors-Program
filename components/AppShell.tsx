@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
+import { loadSavedContent } from "@/lib/content";
 import { BookOpenText, FolderOpen, House, Layers, LogOut, Moon, PlayCircle, Radio, Sun } from "lucide-react";
 import { Logo } from "./Logo";
 import { Splash } from "./Motion";
@@ -84,6 +85,8 @@ function UserChip() {
 
 export function AppShell({ children }: { children: ReactNode }) {
   const path = usePathname();
+  useEffect(() => loadSavedContent(), []);
+  if (path === "/admin" || path.startsWith("/admin/")) return <>{children}</>;
   if (path === "/login")
     return (
       <>
@@ -122,6 +125,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             <BookOpenText className="mb-2 h-5 w-5 text-accent" />
             <p className="font-display text-[15px] font-semibold leading-snug">Islamically accurate. Historically authentic.</p>
           </div>
+          <Link href="/admin" className="block text-xs font-medium text-muted transition hover:text-ink">
+            Staff: admin portal →
+          </Link>
           <div className="flex items-center justify-between gap-3">
             <UserChip />
             <ThemeToggle />
