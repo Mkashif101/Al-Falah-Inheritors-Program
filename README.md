@@ -23,6 +23,11 @@ npm run dev     # http://localhost:3000
 npm run build   # production build
 ```
 
+## Single-file demo
+
+`npm run build:demo` bundles the whole app into `dist/tarikh-academy.html`, a single page that runs
+without a server (pages are switched with `#/live`, `#/recordings`, …). Handy for sharing a preview.
+
 ## Editing content
 
 All content lives in [`lib/data.ts`](lib/data.ts):

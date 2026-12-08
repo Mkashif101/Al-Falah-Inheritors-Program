@@ -6,6 +6,7 @@ import { ArrowLeft, Check, RotateCcw, Shuffle, Trophy, X } from "lucide-react";
 import { courseById, deckById, type Flashcard } from "@/lib/data";
 import { useMastery, type CardState } from "@/lib/store";
 import { S } from "@/components/Salawat";
+import { getQueryParam } from "@/lib/query";
 
 function shuffle<T>(arr: T[]) {
   const a = [...arr];
@@ -30,7 +31,7 @@ export function FlashcardSession({ deckId }: { deckId: string }) {
   // ?mode=review → only the cards marked "still learning"
   useEffect(() => {
     if (!ready) return;
-    const mode = new URLSearchParams(window.location.search).get("mode");
+    const mode = getQueryParam("mode");
     if (mode === "review") {
       const missed = deck.cards.filter((c) => mastery[deck.id]?.[c.id] === "review");
       if (missed.length) setQueue(missed);

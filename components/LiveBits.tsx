@@ -5,6 +5,7 @@ import { upcomingSessions } from "@/lib/data";
 import { ExternalLink, Video } from "lucide-react";
 import type { LiveSession } from "@/lib/data";
 import { countdownParts } from "@/lib/format";
+import { getQueryParam } from "@/lib/query";
 
 export type LiveState = "live" | "soon" | "upcoming";
 
@@ -90,7 +91,7 @@ export function JoinButton({ session, state, size = "md" }: { session: LiveSessi
 export function useSessions(now: Date | null, count = 8) {
   const [demo, setDemo] = useState(false);
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("demo");
+    const q = getQueryParam("demo");
     if (q === "live") sessionStorage.setItem("ta.demo", "live");
     if (q === "off") sessionStorage.removeItem("ta.demo");
     setDemo(sessionStorage.getItem("ta.demo") === "live");

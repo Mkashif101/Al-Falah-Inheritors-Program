@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:demo": "node spa/build.mjs"
   },
   "dependencies": {
     "lucide-react": "1.89.0",
@@ -19,6 +20,7 @@
     "@types/node": "22.10.2",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "esbuild": "0.25.12",
     "tailwindcss": "4.3.5",
     "typescript": "5.7.2"
   }

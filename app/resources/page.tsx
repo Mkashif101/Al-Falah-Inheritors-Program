@@ -9,6 +9,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { CourseChips } from "@/components/CourseChips";
 import { CourseTag } from "@/components/CourseTag";
 import { RESOURCE_TYPES, ResourceIcon } from "@/components/ResourceIcon";
+import { getQueryParam } from "@/lib/query";
 
 export default function ResourcesPage() {
   const [course, setCourse] = useState("all");
@@ -18,7 +19,7 @@ export default function ResourcesPage() {
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get("open");
+    const id = getQueryParam("open");
     if (!id) return;
     setHighlight(id);
     requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "center" }));
