@@ -7,41 +7,54 @@
  * deep ink navy, parchment cream, warm stone grey and slate.
  * Components only use the semantic tokens below, so light/dark both work.
  */
+/*
+ * Tarikh Academy palette: burgundy & sand.
+ * Components only use the semantic tokens below, so light/dark both work.
+ * Brand panels (hero, posters, flashcard backs) use --panel / --on-panel.
+ */
 :root {
-  --bg: #f4efe7;
-  --bg-elev: #fbf8f3;
-  --bg-sunken: #ebe4d8;
-  --ink: #0e2a35;
-  --ink-soft: #3f5258;
-  --muted: #6f7b7d;
-  --line: #ddd4c5;
-  --brand: #0e2a35;
-  --brand-fg: #f4efe7;
-  --accent: #a8844f;
-  --accent-soft: #efe4cf;
-  --live: #b5523b;
-  --live-soft: #f6e1da;
+  --bg: #f4ede3;
+  --bg-elev: #fffbf5;
+  --bg-sunken: #ebe0d1;
+  --ink: #2a1719;
+  --ink-soft: #5e4a4b;
+  --muted: #8a7471;
+  --line: #e3d5c3;
+  --brand: #5a1e2b;
+  --brand-fg: #f8efe4;
+  --accent: #a86f34;
+  --accent-soft: #f1e2cc;
+  --live: #c8412b;
+  --live-soft: #f8e0d8;
   --success: #3f7a5a;
   --success-soft: #dcebe1;
-  --shadow: 0 1px 2px rgb(14 42 53 / 0.06), 0 8px 24px -12px rgb(14 42 53 / 0.18);
+  --panel: #5a1e2b;
+  --panel-2: #6b2635;
+  --on-panel: #f8efe4;
+  --panel-accent: #e6b97c;
+  --shadow: 0 1px 2px rgb(90 30 43 / 0.06), 0 8px 24px -12px rgb(90 30 43 / 0.2);
 }
 
 .dark {
-  --bg: #0b2029;
-  --bg-elev: #112c37;
-  --bg-sunken: #081921;
-  --ink: #f1ebe0;
-  --ink-soft: #c9c2b6;
-  --muted: #8fa0a3;
-  --line: #1f3d49;
-  --brand: #f1ebe0;
-  --brand-fg: #0e2a35;
-  --accent: #d2b37e;
-  --accent-soft: #2a3a33;
-  --live: #e07a5f;
-  --live-soft: #3a2420;
+  --bg: #1b0f12;
+  --bg-elev: #28161b;
+  --bg-sunken: #140a0d;
+  --ink: #f4e9dc;
+  --ink-soft: #d4c3b3;
+  --muted: #a28d86;
+  --line: #43272d;
+  --brand: #f4e9dc;
+  --brand-fg: #5a1e2b;
+  --accent: #e6b97c;
+  --accent-soft: #3b2a1e;
+  --live: #ef7a5f;
+  --live-soft: #3e1c18;
   --success: #7cc29a;
   --success-soft: #16342a;
+  --panel: #4a1823;
+  --panel-2: #632333;
+  --on-panel: #f8efe4;
+  --panel-accent: #e6b97c;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -16px rgb(0 0 0 / 0.6);
 }
 
@@ -61,6 +74,10 @@
   --color-live-soft: var(--live-soft);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-on-panel: var(--on-panel);
+  --color-panel-accent: var(--panel-accent);
   --font-display: "Playfair Display", Georgia, serif;
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-arabic: "Reem Kufi", "Amiri", serif;
@@ -100,9 +117,9 @@ body {
 /* Subtle geometric pattern used behind hero panels */
 .pattern-girih {
   background-image:
-    radial-gradient(circle at 1px 1px, rgb(244 239 231 / 0.09) 1px, transparent 0),
-    linear-gradient(135deg, rgb(244 239 231 / 0.04) 25%, transparent 25%),
-    linear-gradient(225deg, rgb(244 239 231 / 0.04) 25%, transparent 25%);
+    radial-gradient(circle at 1px 1px, rgb(248 239 228 / 0.09) 1px, transparent 0),
+    linear-gradient(135deg, rgb(248 239 228 / 0.04) 25%, transparent 25%),
+    linear-gradient(225deg, rgb(248 239 228 / 0.04) 25%, transparent 25%);
   background-size: 22px 22px, 44px 44px, 44px 44px;
 }
 

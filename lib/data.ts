@@ -25,7 +25,7 @@ export const courses: Course[] = [
     arabic: "المغازي",
     era: "1–11 AH · 622–632 CE",
     blurb: "From Badr to Tabuk: the expeditions of the Prophet ﷺ, read through the primary sources.",
-    hue: "#a8844f",
+    hue: "#b07a3c",
   },
   {
     id: "khulafa",
@@ -33,7 +33,7 @@ export const courses: Course[] = [
     arabic: "الخلفاء الراشدون",
     era: "11–40 AH · 632–661 CE",
     blurb: "Abu Bakr, Umar, Uthman and Ali: state-building, conquest and the first civil strife.",
-    hue: "#3f7a5a",
+    hue: "#8c3445",
   },
   {
     id: "andalus",
@@ -41,7 +41,7 @@ export const courses: Course[] = [
     arabic: "الأندلس",
     era: "92–897 AH · 711–1492 CE",
     blurb: "Eight centuries of Muslim Iberia, from Tariq ibn Ziyad to the surrender of Granada.",
-    hue: "#7a5c8a",
+    hue: "#9b4a57",
   },
   {
     id: "ottomans",
@@ -49,7 +49,7 @@ export const courses: Course[] = [
     arabic: "الدولة العثمانية",
     era: "c. 699–1342 AH · c. 1299–1924 CE",
     blurb: "A frontier principality that became a world empire, and the end of the caliphate.",
-    hue: "#b5523b",
+    hue: "#7d6a55",
   },
 ];
 
@@ -80,12 +80,25 @@ export type LiveSlot = {
   passcode: string;
 };
 
+/**
+ * The Friday class teaches a different course each term.
+ * Update this at the start of every term; add next week's topic when it's known.
+ */
+export const currentTerm = {
+  name: "Term 1, 2027",
+  courseId: "seerah",
+  /** Topics for the coming Fridays, in order. Weeks without a topic show "Topic announced in class". */
+  upcomingTopics: ["The Battle of Hunayn", "The Siege of Ta'if"],
+};
+
+export const TOPIC_TBA = "Topic announced in class";
+
 /** The weekly timetable. Upcoming sessions are generated from it. */
 export const weeklyTimetable: LiveSlot[] = [
   {
     id: "fri-class",
-    courseId: "seerah",
-    title: "The Battle of Hunayn",
+    courseId: currentTerm.courseId,
+    title: TOPIC_TBA,
     weekday: 5,
     hour: 18,
     minute: 30,
@@ -144,7 +157,10 @@ export function upcomingSessions(now: Date, count = 8): LiveSession[] {
     }
     if (out.length >= count) break;
   }
-  return out.sort((a, b) => +a.start - +b.start).slice(0, count);
+  return out
+    .sort((a, b) => +a.start - +b.start)
+    .slice(0, count)
+    .map((s, i) => ({ ...s, title: currentTerm.upcomingTopics[i] ?? s.title }));
 }
 
 /* ------------------------------------------------------------------ */

@@ -129,13 +129,13 @@ export function FlashcardSession({ deckId }: { deckId: string }) {
                 <span className="text-sm text-muted">Tap the card or press Space to see the answer</span>
               </div>
               {/* Back */}
-              <div className="flip-face flip-back pattern-girih absolute inset-0 flex flex-col rounded-3xl bg-[#0e2a35] dark:bg-[#15394a] dark:ring-1 dark:ring-[#2b5263] p-6 text-left text-[#f4efe7] shadow-card sm:p-10">
-                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#d2b37e]">Answer</span>
+              <div className="flip-face flip-back pattern-girih absolute inset-0 flex flex-col rounded-3xl bg-panel dark:bg-panel-2 dark:ring-1 dark:ring-line p-6 text-left text-on-panel shadow-card sm:p-10">
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-panel-accent">Answer</span>
                 <div className="my-auto">
                   <p className="font-display text-3xl font-bold leading-tight sm:text-4xl">{card.back}</p>
-                  {card.detail && <p className="mt-4 text-[15px] leading-relaxed text-[#f4efe7]/75">{card.detail}</p>}
+                  {card.detail && <p className="mt-4 text-[15px] leading-relaxed text-on-panel/75">{card.detail}</p>}
                 </div>
-                <span className="text-sm text-[#f4efe7]/55"><S>{course.title}</S></span>
+                <span className="text-sm text-on-panel/55"><S>{course.title}</S></span>
               </div>
             </button>
           </div>

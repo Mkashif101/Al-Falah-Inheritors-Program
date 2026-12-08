@@ -5,7 +5,7 @@ export function LogoMark({ className = "", onDark = false }: { className?: strin
     <span
       aria-hidden
       className={`grid place-items-center rounded-xl font-arabic leading-none ${
-        onDark ? "bg-[#f4efe7] text-[#0e2a35]" : "bg-brand text-brand-fg"
+        onDark ? "bg-on-panel text-panel" : "bg-brand text-brand-fg"
       } ${className}`}
     >
       <span className="translate-y-[2px]">تاريخ</span>
@@ -19,9 +19,9 @@ export function Logo({ compact = false, onDark = false }: { compact?: boolean; o
     <Link href="/" className="group flex items-center gap-3" aria-label="Tarikh Academy home">
       <LogoMark className="h-10 w-10 text-[15px]" onDark={onDark} />
       {!compact && (
-        <span className={`flex flex-col leading-none ${onDark ? "text-[#f4efe7]" : ""}`}>
+        <span className={`flex flex-col leading-none ${onDark ? "text-on-panel" : ""}`}>
           <span className="font-display text-[22px] font-bold tracking-tight">Tarikh</span>
-          <span className={`font-display text-[13px] italic ${onDark ? "text-[#f4efe7]/70" : "text-ink-soft"}`}>Academy</span>
+          <span className={`font-display text-[13px] italic ${onDark ? "text-on-panel/70" : "text-ink-soft"}`}>Academy</span>
         </span>
       )}
     </Link>

@@ -9,18 +9,18 @@ export function Poster({ rec, size = "md", hideTitle = false }: { rec: Recording
   const c = courseById(rec.courseId);
   return (
     <div
-      className="pattern-girih relative flex aspect-video w-full flex-col justify-between overflow-hidden bg-[#0e2a35] p-4 text-[#f4efe7]"
+      className="pattern-girih relative flex aspect-video w-full flex-col justify-between overflow-hidden bg-panel p-4 text-on-panel"
       style={{ boxShadow: `inset 0 -80px 80px -40px ${c.hue}55` }}
     >
       <span
         aria-hidden
-        className={`pointer-events-none absolute -right-3 -top-6 font-arabic leading-none text-[#f4efe7]/10 ${
+        className={`pointer-events-none absolute -right-3 -top-6 font-arabic leading-none text-on-panel/10 ${
           size === "lg" ? "text-[180px]" : "text-[110px]"
         }`}
       >
         {c.arabic.split(" ").pop()}
       </span>
-      <span className="relative w-fit rounded-full bg-[#f4efe7]/12 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider backdrop-blur">
+      <span className="relative w-fit rounded-full bg-on-panel/12 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider backdrop-blur">
         Lesson {rec.lesson}
       </span>
       <p className={`relative max-w-[85%] ${hideTitle ? "invisible" : ""} font-display font-semibold leading-tight ${size === "lg" ? "text-2xl sm:text-3xl" : "text-lg"}`}>
@@ -40,7 +40,7 @@ export function RecordingCard({ rec, watched }: { rec: Recording; watched: boole
       <div className="relative">
         <Poster rec={rec} />
         <span className="absolute inset-0 grid place-items-center bg-black/0 transition group-hover:bg-black/25">
-          <span className="grid h-12 w-12 scale-90 place-items-center rounded-full bg-[#f4efe7] text-[#0e2a35] opacity-0 transition group-hover:scale-100 group-hover:opacity-100">
+          <span className="grid h-12 w-12 scale-90 place-items-center rounded-full bg-on-panel text-panel opacity-0 transition group-hover:scale-100 group-hover:opacity-100">
             <Play className="ml-0.5 h-5 w-5 fill-current" />
           </span>
         </span>

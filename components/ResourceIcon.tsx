@@ -1,12 +1,13 @@
 import { FileText, Headphones, Map, Presentation, ScrollText } from "lucide-react";
 import type { ResourceType } from "@/lib/data";
 
+// One palette, varied by tint only: sand / copper / burgundy (no rainbow).
 const MAP = {
-  PDF: { icon: FileText, cls: "bg-[#efe4cf] text-[#8a6a3a] dark:bg-[#3a3123] dark:text-[#d2b37e]" },
-  Slides: { icon: Presentation, cls: "bg-[#dcebe1] text-[#3f7a5a] dark:bg-[#16342a] dark:text-[#7cc29a]" },
-  Map: { icon: Map, cls: "bg-[#e3e9f0] text-[#36566e] dark:bg-[#1a2f40] dark:text-[#8fb3cf]" },
-  Source: { icon: ScrollText, cls: "bg-[#ece3ef] text-[#6d4f7c] dark:bg-[#2c2333] dark:text-[#c3a5d1]" },
-  Audio: { icon: Headphones, cls: "bg-[#f6e1da] text-[#a14a35] dark:bg-[#3a2420] dark:text-[#e07a5f]" },
+  PDF: { icon: FileText, cls: "bg-accent-soft text-accent" },
+  Slides: { icon: Presentation, cls: "bg-accent-soft text-accent" },
+  Map: { icon: Map, cls: "bg-sunken text-ink-soft" },
+  Source: { icon: ScrollText, cls: "bg-[#f3dfe2] text-[#5a1e2b] dark:bg-[#3a1a21] dark:text-[#f0c9cf]" },
+  Audio: { icon: Headphones, cls: "bg-sunken text-ink-soft" },
 } as const;
 
 export function ResourceIcon({ type, size = "md" }: { type: ResourceType; size?: "md" | "lg" }) {

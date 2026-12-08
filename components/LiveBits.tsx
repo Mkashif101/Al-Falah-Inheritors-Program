@@ -45,7 +45,7 @@ export function Countdown({ to, now, tone = "light" }: { to: Date; now: Date; to
         <div
           key={label}
           className={`min-w-[58px] rounded-xl px-2 py-2 text-center ${
-            tone === "dark" ? "bg-[#f4efe7]/10 text-[#f4efe7]" : "bg-sunken text-ink"
+            tone === "dark" ? "bg-on-panel/10 text-on-panel" : "bg-sunken text-ink"
           }`}
         >
           <div className="font-display text-2xl font-bold tabular-nums">{String(v).padStart(2, "0")}</div>
@@ -74,7 +74,7 @@ export function JoinButton({ session, state, size = "md" }: { session: LiveSessi
       target="_blank"
       rel="noopener noreferrer"
       className={`inline-flex items-center gap-2 rounded-xl font-semibold transition hover:brightness-110 ${cls} ${
-        state === "live" ? "bg-live text-white" : "bg-accent text-[#0e2a35]"
+        state === "live" ? "bg-live text-white" : "bg-accent text-panel"
       }`}
     >
       <Video className="h-4 w-4" /> Join on Zoom <ExternalLink className="h-3.5 w-3.5 opacity-70" />

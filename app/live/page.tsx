@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { CalendarClock, CalendarPlus, Check, Clock, Copy, KeyRound, Hash } from "lucide-react";
-import { ACADEMY_TZ_LABEL, courseById, upcomingSessions, weeklyTimetable, type LiveSession } from "@/lib/data";
+import { ACADEMY_TZ_LABEL, TOPIC_TBA, courseById, currentTerm, upcomingSessions, weeklyTimetable, type LiveSession } from "@/lib/data";
 import { fmtDay, fmtShortDay, fmtTime, relativeStart } from "@/lib/format";
 import { PageHeader } from "@/components/PageHeader";
 import { S } from "@/components/Salawat";
@@ -156,7 +156,7 @@ export default function LivePage() {
                     </div>
                     <div className="min-w-0 flex-1 sm:w-[28rem]">
                       <CourseTag id={s.courseId} />
-                      <p className="mt-0.5 truncate font-semibold">{s.title}</p>
+                      <p className={`mt-0.5 truncate ${s.title === TOPIC_TBA ? "italic text-muted" : "font-semibold"}`}>{s.title}</p>
                       <p className="text-sm text-muted">
                         {fmtTime(s.start)} – {fmtTime(s.end)} · {relativeStart(s.start, now)}
                       </p>
@@ -202,7 +202,7 @@ export default function LivePage() {
                     {sydney} <span className="text-base font-medium text-muted">{ACADEMY_TZ_LABEL}</span>
                   </p>
                   <p className="text-sm text-ink-soft">
-                    <S>{c.title}</S> · {slot.durationMin} minutes
+                    {currentTerm.name}: <S>{c.title}</S> · {slot.durationMin} minutes
                   </p>
                   {now && next && (
                     <p className="mt-1 text-xs text-muted">

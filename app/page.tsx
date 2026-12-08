@@ -41,54 +41,54 @@ export default function HomePage() {
   return (
     <div className="space-y-10">
       {/* Hero: next live lesson */}
-      <section className="rise pattern-girih relative overflow-hidden rounded-3xl bg-[#0e2a35] p-6 text-[#f4efe7] shadow-card sm:p-10">
-        <span aria-hidden className="pointer-events-none absolute -bottom-10 -right-4 font-arabic text-[200px] leading-none text-[#f4efe7]/[0.06] sm:text-[280px]">
+      <section className="rise pattern-girih relative overflow-hidden rounded-3xl bg-panel p-6 text-on-panel shadow-card sm:p-10">
+        <span aria-hidden className="pointer-events-none absolute -bottom-10 -right-4 font-arabic text-[200px] leading-none text-on-panel/[0.06] sm:text-[280px]">
           تاريخ
         </span>
         <div className="relative grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
           <div>
-            <p className="text-sm text-[#f4efe7]/70">
+            <p className="text-sm text-on-panel/70">
               Assalamu alaikum
               {user ? `, ${user.name.split(" ")[0]}` : ""}
             </p>
             <h1 className="mt-2 font-display text-3xl font-bold leading-tight sm:text-5xl">
               Islamic history,
               <br />
-              <span className="italic text-[#d2b37e]">taught unfiltered.</span>
+              <span className="italic text-panel-accent">taught unfiltered.</span>
             </h1>
-            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#f4efe7]/75">
+            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-on-panel/75">
               Join your next class, catch up on what you missed, and revise with flashcards, all in one place.
             </p>
           </div>
 
           {next && now && course ? (
-            <div className="rounded-2xl border border-[#f4efe7]/12 bg-[#f4efe7]/[0.06] p-5 backdrop-blur">
+            <div className="rounded-2xl border border-on-panel/12 bg-on-panel/[0.06] p-5 backdrop-blur">
               <div className="mb-3 flex items-center justify-between gap-2">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#f4efe7]/60">Next live lesson</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-on-panel/60">Next live lesson</p>
                 <LiveBadge state={state} />
               </div>
-              <p className="text-xs font-medium text-[#d2b37e]"><S>{course.title}</S></p>
+              <p className="text-xs font-medium text-panel-accent"><S>{course.title}</S></p>
               <p className="mt-1 font-display text-xl font-semibold leading-snug">{next.title}</p>
-              <p className="mt-1 flex items-center gap-1.5 text-sm text-[#f4efe7]/70">
+              <p className="mt-1 flex items-center gap-1.5 text-sm text-on-panel/70">
                 <CalendarClock className="h-4 w-4" />
                 {fmtDay(next.start)} · {fmtTime(next.start)}
               </p>
               <div className="mt-4">
                 {state === "live" ? (
-                  <p className="text-sm text-[#f4efe7]/80">Class started {Math.max(1, Math.round((+now - +next.start) / 60000))} min ago.</p>
+                  <p className="text-sm text-on-panel/80">Class started {Math.max(1, Math.round((+now - +next.start) / 60000))} min ago.</p>
                 ) : (
                   <Countdown to={next.start} now={now} tone="dark" />
                 )}
               </div>
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <JoinButton session={next} state={state} />
-                <Link href="/live" className="text-sm font-medium text-[#f4efe7]/75 underline-offset-4 hover:text-[#f4efe7] hover:underline">
+                <Link href="/live" className="text-sm font-medium text-on-panel/75 underline-offset-4 hover:text-on-panel hover:underline">
                   Full timetable
                 </Link>
               </div>
             </div>
           ) : (
-            <div className="h-[260px] animate-pulse rounded-2xl bg-[#f4efe7]/[0.06]" />
+            <div className="h-[260px] animate-pulse rounded-2xl bg-on-panel/[0.06]" />
           )}
         </div>
       </section>

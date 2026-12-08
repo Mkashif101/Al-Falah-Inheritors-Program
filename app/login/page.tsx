@@ -33,8 +33,8 @@ export default function LoginPage() {
   return (
     <div className="grid min-h-dvh lg:grid-cols-2">
       {/* Brand panel */}
-      <section className="pattern-girih relative hidden overflow-hidden bg-[#0e2a35] p-12 text-[#f4efe7] lg:flex lg:flex-col">
-        <span aria-hidden className="pointer-events-none absolute -bottom-16 -right-10 font-arabic text-[340px] leading-none text-[#f4efe7]/[0.06]">
+      <section className="pattern-girih relative hidden overflow-hidden bg-panel p-12 text-on-panel lg:flex lg:flex-col">
+        <span aria-hidden className="pointer-events-none absolute -bottom-16 -right-10 font-arabic text-[340px] leading-none text-on-panel/[0.06]">
           تاريخ
         </span>
         <div className="relative">
@@ -42,12 +42,12 @@ export default function LoginPage() {
         </div>
         <div className="relative mt-auto max-w-md">
           <h1 className="font-display text-5xl font-bold leading-tight">
-            History, <span className="italic text-[#d2b37e]">unfiltered.</span>
+            History, <span className="italic text-panel-accent">unfiltered.</span>
           </h1>
-          <p className="mt-5 text-lg leading-relaxed text-[#f4efe7]/75">
+          <p className="mt-5 text-lg leading-relaxed text-on-panel/75">
             In a digital world filled with misguidance and propaganda, we commit to the truth.
           </p>
-          <ul className="mt-8 space-y-2 text-[15px] text-[#f4efe7]/85">
+          <ul className="mt-8 space-y-2 text-[15px] text-on-panel/85">
             <li>— Islamically accurate</li>
             <li>— Historically authentic</li>
             <li>— No one-sided narratives</li>

@@ -140,7 +140,7 @@ export default function ResourcesPage() {
       )}
 
       {toast && (
-        <div role="status" className="rise fixed inset-x-4 bottom-24 z-50 mx-auto flex max-w-md items-start gap-3 rounded-2xl bg-[#0e2a35] p-4 text-sm text-[#f4efe7] shadow-card lg:bottom-8">
+        <div role="status" className="rise fixed inset-x-4 bottom-24 z-50 mx-auto flex max-w-md items-start gap-3 rounded-2xl bg-panel p-4 text-sm text-on-panel shadow-card lg:bottom-8">
           <span className="flex-1">{toast}</span>
           <button onClick={() => setToast(null)} aria-label="Dismiss">
             <X className="h-4 w-4 opacity-70" />
